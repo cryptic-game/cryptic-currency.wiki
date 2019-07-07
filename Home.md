@@ -113,3 +113,99 @@
         {
             "ok": true
         }
+
+
+##### Microservice Endpoints:
+* Endpoint **['exists']** is to check if a specific wallet exists:
+
+    ***input:***
+
+        {
+            "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c"
+        }
+
+    ***returns:***
+
+        {
+            "exists": true
+        }
+
+* Endpoint **['put']** is to increase the balance of a wallet and optionally to create a transaction:
+
+    ***input:***
+
+        {
+            "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "amount": 1337,
+            "create_transaction": false
+        }
+
+    ***returns:***
+
+        {
+            "ok": true
+        }
+
+    ***input:***
+
+        {
+            "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "amount": 1337,
+            "create_transaction": true,
+            "source_uuid": "380bd7e7-e5a6-4a84-9291-aa04f251fb64",
+            "usage": "gift",
+            "origin": 1
+        }
+
+    ***returns:***
+
+        {
+            "send_amount": 1337,
+            "time_stamp": "2019-07-07 21:32:48.863748",
+            "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "usage": "gift",
+            "origin": 1,
+            "source_uuid": "380bd7e7-e5a6-4a84-9291-aa04f251fb64",
+            "id": 2
+        }
+
+* Endpoint **['dump']** is to decrease the balance of a wallet and optionally to create a transaction:
+
+    ***input:***
+
+        {
+            "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "key": "665c7aaf15",
+            "amount": 1337,
+            "create_transaction": false
+        }
+
+    ***returns:***
+
+        {
+            "ok": true
+        }
+
+    ***input:***
+
+        {
+            "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "key": "665c7aaf15",
+            "amount": 1337,
+            "create_transaction": true,
+            "destination_uuid": "e6a75864-5fc0-40f7-a317-3318c4d9500c",
+            "usage": "electricity costs",
+            "origin": 2
+        }
+
+    ***returns:***
+
+        {
+            "send_amount": 1337,
+            "time_stamp": "2019-07-07 22:17:21.935761",
+            "destination_uuid": "e6a75864-5fc0-40f7-a317-3318c4d9500c",
+            "usage": "electricity costs",
+            "origin": 2,
+            "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "id": 3
+        }
