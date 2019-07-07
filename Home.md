@@ -11,11 +11,11 @@
 ##### User Endpoints:
 * Endpoint **['create']** is to create a new wallet:
 
-    ***input:***
+    ***Input:***
 
         {}
 
-    ***returns:***
+    ***Returns:***
 
         {
             "user_uuid": "68410351-8ddb-4a25-984a-0e99d2cec73c",
@@ -25,16 +25,20 @@
             "key": "665c7aaf15"
         }
 
+    ***Errors:***
+
+        {"error": "already_own_a_wallet"}
+
 * Endpoint **['get']** is to get the current amount of Morphcoins and the transaction history:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
             "key": "665c7aaf15"
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "success": {
@@ -53,13 +57,18 @@
             }
         }
 
+    ***Errors:***
+
+        {"error": "unknown_source_or_destination"}
+        {"error": "permission_denied"}
+
 * Endpoint **['list']** is to get all wallets of this user:
 
-    ***input:***
+    ***Input:***
 
         {}
 
-    ***returns:***
+    ***Returns:***
 
         {
             "wallets": [
@@ -67,9 +76,10 @@
             ]
         }
 
+
 * Endpoint **['send']** is to transfer coins from one wallet to another:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
@@ -79,60 +89,76 @@
             "usage": "information about this transaction"
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "ok": true
         }
 
+    ***Errors:***
+
+        {"error": "permission_denied"}
+        {"error": "unknown_source_or_destination"}
+        {"error": "not_enough_coins"}
+
 * Endpoint **['reset']** is to delete the wallet if the key is unknown. Can only be used by the owner:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c"
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "ok": true
         }
 
+    ***Errors:***
+
+        {"error": "unknown_source_or_destination"}
+        {"error": "permission_denied"}
+
 * Endpoint **['delete']** is to delete the wallet:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
             "key": "665c7aaf15"
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "ok": true
         }
 
+    ***Errors:***
+
+        {"error": "unknown_source_or_destination"}
+
 
 ##### Microservice Endpoints:
 * Endpoint **['exists']** is to check if a specific wallet exists:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c"
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "exists": true
         }
 
+
 * Endpoint **['put']** is to increase the balance of a wallet and optionally to create a transaction:
 
-    ***input:***
+    ***Input:***
 
         {
             "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
@@ -140,13 +166,13 @@
             "create_transaction": false
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "ok": true
         }
 
-    ***input:***
+    ***Input:***
 
         {
             "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
@@ -157,7 +183,7 @@
             "origin": 1
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "send_amount": 1337,
@@ -169,9 +195,13 @@
             "id": 2
         }
 
+    ***Errors:***
+
+        {"error": "unknown_source_or_destination"}
+
 * Endpoint **['dump']** is to decrease the balance of a wallet and optionally to create a transaction:
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
@@ -180,13 +210,13 @@
             "create_transaction": false
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "ok": true
         }
 
-    ***input:***
+    ***Input:***
 
         {
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
@@ -198,7 +228,7 @@
             "origin": 2
         }
 
-    ***returns:***
+    ***Returns:***
 
         {
             "send_amount": 1337,
@@ -209,3 +239,9 @@
             "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
             "id": 3
         }
+
+    ***Errors:***
+
+        {"error": "unknown_source_or_destination"}
+        {"error": "permission_denied"}
+        {"error": "not_enough_coins"}
