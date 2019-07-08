@@ -41,20 +41,22 @@
     ***Returns:***
 
         {
-            "success": {
-                "amount": 142,
-                "transactions": [
-                    {
-                        "send_amount": 42,
-                        "time_stamp": "2019-07-07 20:01:57.450734",
-                        "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
-                        "usage": "",
-                        "origin": 0,
-                        "source_uuid": "ea49b986-e86b-4d98-b212-3d2969831135",
-                        "id": 1
-                    }
-                ]
-            }
+            "user_uuid": "68410351-8ddb-4a25-984a-0e99d2cec73c",
+            "amount": 142,
+            "time_stamp": "2019-07-07 19:59:49.786443",
+            "source_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+            "key": "665c7aaf15",
+            "transactions": [
+                {
+                    "send_amount": 42,
+                    "time_stamp": "2019-07-07 20:01:57.450734",
+                    "destination_uuid": "c826e20a-387a-4227-993d-9e5496705a9c",
+                    "usage": "",
+                    "origin": 0,
+                    "source_uuid": "ea49b986-e86b-4d98-b212-3d2969831135",
+                    "id": 1
+                }
+            ]
         }
 
     ***Errors:***
