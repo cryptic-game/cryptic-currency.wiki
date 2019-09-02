@@ -1,4 +1,4 @@
-#Wallets
+# Wallets
 
 ## /create
 ### Creates a wallet
