@@ -8,11 +8,11 @@ Responses:
 - Success:
 ```json
 {
-  "time_stamp": "<Time stamp of the creation of the wallet>",
-  "source_uuid": "<UUID of the wallet>",
-  "key": "<Secure key of the wallet>",
+  "time_stamp": "<Time of the creation of the wallet [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
+  "source_uuid": "<UUID of the wallet [string, UUID]>",
+  "key": "<Secure key of the wallet [string, 10 digit hexadecimal key]>",
   "amount": "<Amount of morphcoins on the wallet [number]>",
-  "user_uuid": "<UUID of the owner of the wallet>"
+  "user_uuid": "<UUID of the owner of the wallet [string, UUID]>"
 }
 ```
 - You already have a wallet
@@ -23,25 +23,25 @@ Responses:
 ## /get
 ### Returns a wallet
 Required parameters:
-- `source_uuid`: UUID of the wallet
-- `key` Secure key of the wallet
+- `source_uuid`: UUID of the wallet \[*string*, UUID]
+- `key` Secure key of the wallet \[*string*, 10 digit hexadecimal key]
 
 Responses:
 - Success:
 ```json
 {
-  "time_stamp": "<Time stamp of the creation of the wallet>",
-  "source_uuid": "<UUID of the wallet>",
-  "key": "<Secure key of the wallet>",
+  "time_stamp": "<Time of the creation of the wallet [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
+  "source_uuid": "<UUID of the wallet [string, UUID]>",
+  "key": "<Secure key of the wallet [string, 10 digit hexadecimal key]>",
   "amount": "<Amount of morphcoins on the wallet [number]>",
-  "user_uuid": "<UUID of the owner of the wallet>",
+  "user_uuid": "<UUID of the owner of the wallet [string, UUID]>",
   "transactions": [{
     "id": "<Number of the transaction [number]>",
-    "time_stamp": "<Time stamp of the transaction>",
-    "source_uuid": "<UUID of the source wallet>",
+    "time_stamp": "<Time of the transaction [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
+    "source_uuid": "<UUID of the source wallet [string, UUID]>",
     "send_amount": "<Transaction amount of morphcoins [number]>",
-    "destination_uuid": "<UUID of the destination wallet>",
-    "usage": "<Description of the transaction>",
+    "destination_uuid": "<UUID of the destination wallet [string, UUID]>",
+    "usage": "<Description of the transaction [string]>",
     "origin": "<Origin of the transaction (0 = from a user, 1 = from a crypto-miner) [number]>"
   }]
 }
@@ -64,7 +64,7 @@ Responses:
 ```json
 {
   "wallets": [
-    "<UUID of the wallet>"
+    "<UUID of the wallet [string, UUID]>"
   ]
 }
 ```
@@ -72,13 +72,11 @@ Responses:
 ## /send
 ### Performs a transaction between two wallets
 Required parameters:
-- `source_uuid`: UUID of the source wallet
-- `key` Secret key of the source wallet
-- `send_amount` Amount of morphcoins to send from the source wallet to the destination wallet
-- `destination_uuid`: UUID of the destination wallet
-
-Optional parameters:
-- `usage`: Description of the transaction
+- `source_uuid`: UUID of the source wallet \[*string*, UUID]
+- `key` Secret key of the source wallet \[*string*, 10 digit hexadecimal key]
+- `send_amount` Amount of morphcoins to send from the source wallet to the destination wallet \[*number*, min: 1]
+- `destination_uuid`: UUID of the destination wallet \[*string*, UUID]
+- `usage`: Description of the transaction \[*string*]
 
 Responses:
 - Success:
@@ -105,7 +103,7 @@ Responses:
 ## /reset
 ### Deletes a wallet of yours without the key
 Required parameters:
-- `source_uuid`: UUID of the wallet to delete
+- `source_uuid`: UUID of the wallet to delete \[*string*, UUID]
 
 Responses:
 - Success:
@@ -128,8 +126,8 @@ Responses:
 ## /delete
 ### Deletes an existing wallet with the secure key
 Required parameters:
-- `source_uuid`: UUID of the wallet to delete
-- `key`: Secret key of the wallet
+- `source_uuid`: UUID of the wallet to delete \[*string*, UUID]
+- `key`: Secret key of the wallet \[*string*, 10 digit hexadecimal key]
 
 Responses:
 - Success:
@@ -148,7 +146,7 @@ Responses:
 ## /exists _[MS]_
 ### Returns whether a wallet exists
 Required parameters:
-- `source_uuid`: The UUID of the wallet
+- `source_uuid`: The UUID of the wallet \[*string*, UUID]
 
 Responses:
 - The wallet exists:
@@ -163,16 +161,16 @@ Responses:
 ## /put _[MS]_
 ### Performs a dummy transaction between a fake wallet and a real wallet
 Required parameters:
-- `amount` Amount of morphcoins the destination wallet should get
-- `destination_uuid`: UUID of the destination wallet
+- `amount` Amount of morphcoins the destination wallet should get \[*number*]
+- `destination_uuid`: UUID of the destination wallet \[*string*, UUID]
 
 Optional parameters:
-- `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet
+- `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet \[*boolean*]
 
 Parameters if `create_transaction` is truthy:
-- `source_uuid`: UUID of the (fake) source wallet
-- `usage`: Description of the transaction
-- `origin`: Origin of the transaction (0 = from a user, 1 = from a crypto-miner)
+- `source_uuid`: UUID of the (fake) source wallet \[*string*, UUID]
+- `usage`: Description of the transaction \[*string*]
+- `origin`: Origin of the transaction (0 = from a user, 1 = from a crypto-miner) \[*number*]
 
 Responses:
 - Success (without transaction):
@@ -183,11 +181,11 @@ Responses:
 ```json
 {
   "id": "<Number of the transaction [number]>",
-  "time_stamp": "<Time stamp of the transaction>",
-  "source_uuid": "<UUID of the source wallet>",
+  "time_stamp": "<Time of the transaction [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
+  "source_uuid": "<UUID of the source wallet [string, UUID]>",
   "send_amount": "<Transaction amount of morphcoins [number]>",
-  "destination_uuid": "<UUID of the destination wallet>",
-  "usage": "<Description of the transaction>",
+  "destination_uuid": "<UUID of the destination wallet [string, UUID]>",
+  "usage": "<Description of the transaction [string]>",
   "origin": "<Origin of the transaction (0 = from a user, 1 = from a crypto-miner) [number]>"
 }
 ```
@@ -199,17 +197,17 @@ Responses:
 ## /dump _[MS]_
 ### Takes away morphcoins from a wallet to a fake wallet
 Required parameters:
-- `amount` Amount of morphcoins to take away from the destination
-- `source_uuid`: UUID of the wallet to take coins away
-- `key`: Secure key of the wallet to take coins away
+- `amount` Amount of morphcoins to take away from the destination \[*number*]
+- `source_uuid`: UUID of the wallet to take coins away \[*string*, UUID]
+- `key`: Secure key of the wallet to take coins away \[*string*, 10 digit hexadecimal key]
 
 Optional parameters:
-- `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet
+- `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet \[*boolean*]
 
 Parameters if `create_transaction` is truthy:
-- `destination_uuid`: UUID of the (fake) destination wallet
-- `usage`: Description of the transaction
-- `origin`: Origin of the transaction (0 = from a user, 1 = from a crypto-miner)
+- `destination_uuid`: UUID of the (fake) destination wallet \[*string*, UUID]
+- `usage`: Description of the transaction  \[*string*]
+- `origin`: Origin of the transaction (0 = from a user, 1 = from a crypto-miner) \[*number*]
 
 
 Responses:
@@ -221,11 +219,11 @@ Responses:
 ```json
 {
   "id": "<Number of the transaction [number]>",
-  "time_stamp": "<Time stamp of the transaction>",
-  "source_uuid": "<UUID of the source wallet>",
+  "time_stamp": "<Time of the transaction [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
+  "source_uuid": "<UUID of the source wallet [string, UUID]>",
   "send_amount": "<Transaction amount of morphcoins [number]>",
-  "destination_uuid": "<UUID of the destination wallet>",
-  "usage": "<Description of the transaction>",
+  "destination_uuid": "<UUID of the destination wallet [string, UUID]>",
+  "usage": "<Description of the transaction [string]>",
   "origin": "<Origin of the transaction (0 = from a user, 1 = from a crypto-miner) [number]>"
 }
 ```
