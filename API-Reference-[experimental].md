@@ -46,13 +46,13 @@ Responses:
   }]
 }
 ```
+- The wallet does not exist:
+```json
+{"error": "unknown_source_or_destination"}
+```
 - `key` is wrong:
 ```json
 {"error": "permission_denied"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /list
@@ -83,7 +83,7 @@ Responses:
 ```json
 {"ok": true}
 ```
-- Source or destination UUID invalid:
+- Source or destination wallet does not exist:
 ```json
 {"error": "unknown_source_or_destination"}
 ```
@@ -94,10 +94,6 @@ Responses:
 - `key` is wrong:
 ```json
 {"error": "permission_denied"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /reset
@@ -110,17 +106,13 @@ Responses:
 ```json
 {"ok": true}
 ```
-- Wallet UUID invalid:
+- The wallet does not exist:
 ```json
 {"error": "unknown_source_or_destination"}
 ```
 - The wallet does not belong to you:
 ```json
 {"error": "permission_denied"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /delete
@@ -137,10 +129,6 @@ Responses:
 - Wallet UUID is invalid or `key` is wrong:
 ```json
 {"error": "unknown_source_or_destination"}
-```
-- Missing or invalid parameters:
-```json
-{"error": "invalid_input_data"}
 ```
 
 ## /exists _[MS]_
@@ -163,8 +151,6 @@ Responses:
 Required parameters:
 - `amount` Amount of morphcoins the destination wallet should get \[*number*]
 - `destination_uuid`: UUID of the destination wallet \[*string*, UUID]
-
-Optional parameters:
 - `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet \[*boolean*]
 
 Parameters if `create_transaction` is truthy:
@@ -200,8 +186,6 @@ Required parameters:
 - `amount` Amount of morphcoins to take away from the destination \[*number*]
 - `source_uuid`: UUID of the wallet to take coins away \[*string*, UUID]
 - `key`: Secure key of the wallet to take coins away \[*string*, 10 digit hexadecimal key]
-
-Optional parameters:
 - `create_transaction`: Whether a transaction should be created or just the coin amount should change on the wallet \[*boolean*]
 
 Parameters if `create_transaction` is truthy:
@@ -227,7 +211,7 @@ Responses:
   "origin": "<Origin of the transaction (0 = from a user, 1 = from a crypto-miner) [number]>"
 }
 ```
-- Source or destination UUID invalid:
+- The wallet does not exist:
 ```json
 {"error": "unknown_source_or_destination"}
 ```
