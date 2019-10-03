@@ -175,7 +175,7 @@ Parameters if `create_transaction` is truthy:
 Responses:
 - Success (without transaction):
 ```json
-{"success": true}
+{"ok": true}
 ```
 - Success (with transaction):
 ```json
@@ -213,7 +213,7 @@ Parameters if `create_transaction` is truthy:
 Responses:
 - Success (without transaction):
 ```json
-{"success": true}
+{"ok": true}
 ```
 - Success (with transaction):
 ```json
@@ -238,4 +238,15 @@ Responses:
 - You want to take more coins than there are on the wallet:
 ```json
 {"error": "not_enough_coins"}
+```
+
+## /delete_user _[MS]_
+### Deletes all wallets of a user
+Required parameters:
+- `user_uuid` UUID of the user to delete \[*string*, UUID]
+
+Responses:
+- Success:
+```json
+{"ok": true}
 ```
