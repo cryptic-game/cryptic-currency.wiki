@@ -126,9 +126,13 @@ Responses:
 ```json
 {"ok": true}
 ```
-- Wallet UUID is invalid or `key` is wrong:
+- The wallet does not exist:
 ```json
 {"error": "unknown_source_or_destination"}
+```
+- `key` is wrong:
+```json
+{"error": "permission_denied"}
 ```
 
 ## /exists _[MS]_
