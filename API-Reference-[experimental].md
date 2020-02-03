@@ -150,6 +150,21 @@ Responses:
 {"exists": false}
 ```
 
+## /owner _[MS]_
+### Returns the owner of a wallet
+Required parameters:
+- `source_uuid`: The UUID of the wallet \[*string*, UUID]
+
+Responses:
+- Success:
+```json
+{"owner": "<UUID of the owner of the wallet [String, UUID]>"}
+```
+- The wallet does not exist:
+```json
+{"error": "unknown_source_or_destination"}
+```
+
 ## /put _[MS]_
 ### Performs a dummy transaction between a fake wallet and a real wallet
 Required parameters:
