@@ -35,6 +35,30 @@ Responses:
   "key": "<Secure key of the wallet [string, 10 digit hexadecimal key]>",
   "amount": "<Amount of morphcoins on the wallet [number]>",
   "user_uuid": "<UUID of the owner of the wallet [string, UUID]>",
+  "transactions": "<Number of transaction [number]>"
+}
+```
+- The wallet does not exist:
+```json
+{"error": "unknown_source_or_destination"}
+```
+- `key` is wrong:
+```json
+{"error": "permission_denied"}
+```
+
+## /transactions
+### Returns all transactions associated with a wallet
+Required parameters:
+- `source_uuid`: UUID of the wallet \[*string*, UUID]
+- `key`: Secure key of the wallet \[*string*, 10 digit hexadecimal key]
+- `count`: the number of transactions
+- `offset`: the position where to start
+
+Responses:
+- Success:
+```json
+{
   "transactions": [{
     "id": "<Number of the transaction [number]>",
     "time_stamp": "<Time of the transaction [string, 'YYYY-MM-DD HH:MM:SS.mmmmmm']>",
